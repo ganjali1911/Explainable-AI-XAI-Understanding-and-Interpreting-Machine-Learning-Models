@@ -1,0 +1,584 @@
+{
+  "shap": {
+    "dataset": {
+      "name": "Breast Cancer Wisconsin (Diagnostic)",
+      "n_samples": 569,
+      "n_features": 30,
+      "train_samples": 455,
+      "test_samples": 114,
+      "class_names": [
+        "malignant",
+        "benign"
+      ],
+      "target_distribution": {
+        "0": 212,
+        "1": 357
+      }
+    },
+    "model": {
+      "type": "RandomForestClassifier",
+      "n_estimators": 100,
+      "random_state": 42
+    },
+    "metrics": {
+      "accuracy": 0.956140350877193,
+      "precision_weighted": 0.9560729421281235,
+      "recall_weighted": 0.956140350877193,
+      "f1_weighted": 0.9560273762928302,
+      "precision": 0.958904109589041,
+      "recall": 0.9722222222222222,
+      "f1": 0.9655172413793104,
+      "confusion_matrix": [
+        [
+          39,
+          3
+        ],
+        [
+          2,
+          70
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n   malignant       0.95      0.93      0.94        42\n      benign       0.96      0.97      0.97        72\n\n    accuracy                           0.96       114\n   macro avg       0.96      0.95      0.95       114\nweighted avg       0.96      0.96      0.96       114\n"
+    },
+    "explained_class": {
+      "index": 1,
+      "name": "benign",
+      "base_value": 0.6244835164835163
+    },
+    "top_global_features": [
+      {
+        "feature": "worst area",
+        "mean_abs_shap": 0.06689295740389131
+      },
+      {
+        "feature": "worst concave points",
+        "mean_abs_shap": 0.06302554339272175
+      },
+      {
+        "feature": "worst radius",
+        "mean_abs_shap": 0.04865450620027951
+      },
+      {
+        "feature": "worst perimeter",
+        "mean_abs_shap": 0.045389117377422086
+      },
+      {
+        "feature": "mean concave points",
+        "mean_abs_shap": 0.04143886041588562
+      },
+      {
+        "feature": "mean concavity",
+        "mean_abs_shap": 0.029439089905315942
+      },
+      {
+        "feature": "mean perimeter",
+        "mean_abs_shap": 0.027882852655826053
+      },
+      {
+        "feature": "mean radius",
+        "mean_abs_shap": 0.026629883817958947
+      },
+      {
+        "feature": "worst concavity",
+        "mean_abs_shap": 0.02472676379016782
+      },
+      {
+        "feature": "mean area",
+        "mean_abs_shap": 0.02305430206964436
+      }
+    ],
+    "local_sample": {
+      "test_index": 0,
+      "actual_label": "malignant",
+      "predicted_label": "malignant",
+      "predicted_probability_for_explained_class": 0.0,
+      "local_accuracy_check": {
+        "base_value": 0.6244835164835163,
+        "shap_sum": -0.6244835164835165,
+        "reconstructed_output": -2.220446049250313e-16,
+        "model_output": 0.0,
+        "abs_error": 2.220446049250313e-16,
+        "within_tolerance": true
+      },
+      "top_contributions": [
+        {
+          "feature": "worst concave points",
+          "shap_value": -0.09398981614295689,
+          "feature_value": 0.1941
+        },
+        {
+          "feature": "worst area",
+          "shap_value": -0.08109447529100117,
+          "feature_value": 1926.0
+        },
+        {
+          "feature": "worst radius",
+          "shap_value": -0.055731161709292765,
+          "feature_value": 25.05
+        },
+        {
+          "feature": "mean concave points",
+          "shap_value": -0.05514700419162043,
+          "feature_value": 0.1144
+        },
+        {
+          "feature": "worst perimeter",
+          "shap_value": -0.05125068485207677,
+          "feature_value": 178.6
+        },
+        {
+          "feature": "mean perimeter",
+          "shap_value": -0.0417129154728027,
+          "feature_value": 133.6
+        },
+        {
+          "feature": "mean radius",
+          "shap_value": -0.038635100402550165,
+          "feature_value": 19.55
+        },
+        {
+          "feature": "mean concavity",
+          "shap_value": -0.03856386177097355,
+          "feature_value": 0.1784
+        }
+      ]
+    }
+  },
+  "lime": {
+    "dataset": {
+      "name": "Titanic Passenger Survival",
+      "raw_rows": 891,
+      "train_samples": 712,
+      "test_samples": 179,
+      "features": [
+        "pclass",
+        "sex",
+        "age",
+        "sibsp",
+        "parch",
+        "fare",
+        "embarked"
+      ],
+      "categorical_mappings": {
+        "pclass": {
+          "1st Class": 0,
+          "2nd Class": 1,
+          "3rd Class": 2
+        },
+        "sex": {
+          "female": 0,
+          "male": 1
+        },
+        "embarked": {
+          "C": 0,
+          "Q": 1,
+          "S": 2
+        }
+      },
+      "survival_rate_train": 0.38342696629213485,
+      "survival_rate_test": 0.3854748603351955
+    },
+    "model": {
+      "type": "GradientBoostingClassifier",
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "random_state": 42
+    },
+    "metrics": {
+      "accuracy": 0.7988826815642458,
+      "precision_weighted": 0.7979572064146996,
+      "recall_weighted": 0.7988826815642458,
+      "f1_weighted": 0.7945069763601839,
+      "precision": 0.7894736842105263,
+      "recall": 0.6521739130434783,
+      "f1": 0.7142857142857143,
+      "confusion_matrix": [
+        [
+          98,
+          12
+        ],
+        [
+          24,
+          45
+        ]
+      ],
+      "classification_report": "                 precision    recall  f1-score   support\n\nDid Not Survive       0.80      0.89      0.84       110\n       Survived       0.79      0.65      0.71        69\n\n       accuracy                           0.80       179\n      macro avg       0.80      0.77      0.78       179\n   weighted avg       0.80      0.80      0.79       179\n"
+    },
+    "explained_passengers": {
+      "survived_example": {
+        "test_index": 4,
+        "actual_label": "Survived",
+        "predicted_label": "Survived",
+        "survival_probability": 0.6248702825105813,
+        "local_surrogate_r2": 0.4966928091471283,
+        "features": {
+          "pclass": 2.0,
+          "sex": 0.0,
+          "age": 28.5,
+          "sibsp": 1.0,
+          "parch": 0.0,
+          "fare": 15.5,
+          "embarked": 1.0
+        },
+        "lime_weights_for_survived": [
+          {
+            "condition": "sex=female",
+            "weight": 0.3416783756801702
+          },
+          {
+            "condition": "pclass=3rd Class",
+            "weight": -0.22843357348883397
+          },
+          {
+            "condition": "embarked=Q",
+            "weight": 0.0688611955238463
+          },
+          {
+            "condition": "14.45 < fare <= 31.00",
+            "weight": 0.06661318304741287
+          },
+          {
+            "condition": "22.00 < age <= 28.50",
+            "weight": -0.021745826418617647
+          },
+          {
+            "condition": "parch <= 0.00",
+            "weight": 0.004762021549441706
+          },
+          {
+            "condition": "0.00 < sibsp <= 1.00",
+            "weight": -0.002288801784131473
+          }
+        ]
+      },
+      "not_survived_example": {
+        "test_index": 0,
+        "actual_label": "Did Not Survive",
+        "predicted_label": "Did Not Survive",
+        "survival_probability": 0.09376408579693422,
+        "local_surrogate_r2": 0.4881902210896849,
+        "features": {
+          "pclass": 2.0,
+          "sex": 1.0,
+          "age": 24.0,
+          "sibsp": 2.0,
+          "parch": 0.0,
+          "fare": 24.15,
+          "embarked": 2.0
+        },
+        "lime_weights_for_survived": [
+          {
+            "condition": "sex=male",
+            "weight": -0.34764835510827957
+          },
+          {
+            "condition": "pclass=3rd Class",
+            "weight": -0.19400249641307674
+          },
+          {
+            "condition": "14.45 < fare <= 31.00",
+            "weight": 0.07096031733518511
+          },
+          {
+            "condition": "embarked=S",
+            "weight": -0.05105545797440872
+          },
+          {
+            "condition": "22.00 < age <= 28.50",
+            "weight": -0.028222816921284952
+          },
+          {
+            "condition": "sibsp > 1.00",
+            "weight": -0.009226110196529145
+          },
+          {
+            "condition": "parch <= 0.00",
+            "weight": 0.002429426744887846
+          }
+        ]
+      }
+    }
+  },
+  "pdp": {
+    "dataset": {
+      "name": "California Housing",
+      "n_samples": 20640,
+      "n_features": 8,
+      "features": [
+        "MedInc",
+        "HouseAge",
+        "AveRooms",
+        "AveBedrms",
+        "Population",
+        "AveOccup",
+        "Latitude",
+        "Longitude"
+      ],
+      "target": "MedHouseVal",
+      "target_unit": "$100,000s",
+      "train_samples": 16512,
+      "test_samples": 4128,
+      "test_target_mean": 2.0550030959302323
+    },
+    "model": {
+      "type": "GradientBoostingRegressor",
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "random_state": 42
+    },
+    "metrics": {
+      "mae": 0.37164256904255966,
+      "mse": 0.2939973248643864,
+      "rmse": 0.5422152016168362,
+      "r2": 0.7756446042829697
+    },
+    "pdp_summary": {
+      "medinc_grid_min": 1.59946,
+      "medinc_grid_max": 7.310799999999996,
+      "medinc_pred_min": 1.2895325930446653,
+      "medinc_pred_max": 3.600219100221222,
+      "houseage_grid_min": 8.0,
+      "houseage_grid_max": 52.0,
+      "houseage_pred_min": 1.969754162876631,
+      "houseage_pred_max": 2.2405862636172698,
+      "pdp_2d_min": 1.2491618283126629,
+      "pdp_2d_max": 3.8812807773063818,
+      "ice_curves_computed": 200
+    }
+  },
+  "gradcam": {
+    "dataset": {
+      "name": "CIFAR-10",
+      "train_samples": 50000,
+      "test_samples": 10000,
+      "class_names": [
+        "airplane",
+        "automobile",
+        "bird",
+        "cat",
+        "deer",
+        "dog",
+        "frog",
+        "horse",
+        "ship",
+        "truck"
+      ],
+      "image_shape": [
+        3,
+        32,
+        32
+      ]
+    },
+    "model": {
+      "type": "CIFAR10CNN",
+      "target_layer": "conv3",
+      "total_parameters": 620810,
+      "epochs_configured": 5,
+      "batch_size": 64,
+      "max_train_samples": null,
+      "device": "cpu",
+      "checkpoint_path": "C:\\Users\\Student\\Downloads\\Projects\\02_Explainable_AI\\Explainable-AI-Model-Explainability\\models\\cifar10_cnn.pt"
+    },
+    "training_history": {
+      "train_loss": [
+        1.496305799255371,
+        1.1950726736450195,
+        1.08338327167511,
+        1.01505348487854,
+        0.9582651349449157
+      ],
+      "train_accuracy": [
+        0.44928,
+        0.57226,
+        0.61414,
+        0.63922,
+        0.66186
+      ],
+      "test_accuracy": [
+        0.5468,
+        0.5661,
+        0.674,
+        0.7018,
+        0.7272
+      ]
+    },
+    "metrics": {
+      "accuracy": 0.7272,
+      "precision_weighted": 0.7285794082867841,
+      "recall_weighted": 0.7272,
+      "f1_weighted": 0.7236096629667939,
+      "precision": 0.7285794082867841,
+      "recall": 0.7272,
+      "f1": 0.7236096629667939,
+      "confusion_matrix": [
+        [
+          794,
+          34,
+          63,
+          12,
+          10,
+          4,
+          3,
+          11,
+          44,
+          25
+        ],
+        [
+          20,
+          924,
+          0,
+          2,
+          0,
+          1,
+          7,
+          1,
+          13,
+          32
+        ],
+        [
+          79,
+          9,
+          560,
+          53,
+          83,
+          84,
+          98,
+          19,
+          8,
+          7
+        ],
+        [
+          30,
+          17,
+          59,
+          444,
+          54,
+          257,
+          86,
+          29,
+          15,
+          9
+        ],
+        [
+          32,
+          8,
+          49,
+          32,
+          666,
+          41,
+          98,
+          65,
+          8,
+          1
+        ],
+        [
+          14,
+          12,
+          35,
+          119,
+          50,
+          701,
+          23,
+          35,
+          6,
+          5
+        ],
+        [
+          6,
+          6,
+          39,
+          54,
+          21,
+          16,
+          847,
+          5,
+          6,
+          0
+        ],
+        [
+          30,
+          6,
+          34,
+          19,
+          51,
+          80,
+          10,
+          755,
+          3,
+          12
+        ],
+        [
+          83,
+          47,
+          5,
+          10,
+          2,
+          1,
+          4,
+          2,
+          835,
+          11
+        ],
+        [
+          35,
+          166,
+          4,
+          14,
+          4,
+          2,
+          3,
+          4,
+          22,
+          746
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n    airplane       0.71      0.79      0.75      1000\n  automobile       0.75      0.92      0.83      1000\n        bird       0.66      0.56      0.61      1000\n         cat       0.58      0.44      0.50      1000\n        deer       0.71      0.67      0.69      1000\n         dog       0.59      0.70      0.64      1000\n        frog       0.72      0.85      0.78      1000\n       horse       0.82      0.76      0.78      1000\n        ship       0.87      0.83      0.85      1000\n       truck       0.88      0.75      0.81      1000\n\n    accuracy                           0.73     10000\n   macro avg       0.73      0.73      0.72     10000\nweighted avg       0.73      0.73      0.72     10000\n"
+    },
+    "sample_gradcam": [
+      {
+        "test_index": 0,
+        "true_label": "cat",
+        "predicted_label": "cat",
+        "confidence": 0.6493192315101624,
+        "correct": true
+      },
+      {
+        "test_index": 1,
+        "true_label": "ship",
+        "predicted_label": "ship",
+        "confidence": 0.9807937145233154,
+        "correct": true
+      },
+      {
+        "test_index": 2,
+        "true_label": "ship",
+        "predicted_label": "ship",
+        "confidence": 0.7648022174835205,
+        "correct": true
+      },
+      {
+        "test_index": 3,
+        "true_label": "airplane",
+        "predicted_label": "ship",
+        "confidence": 0.5130217671394348,
+        "correct": false
+      }
+    ],
+    "correct_vs_incorrect": {
+      "correct": {
+        "test_index": 0,
+        "true_label": "cat",
+        "predicted_label": "cat",
+        "confidence": 0.6493192315101624
+      },
+      "incorrect": {
+        "test_index": 3,
+        "true_label": "airplane",
+        "predicted_label": "ship",
+        "confidence": 0.5130217671394348
+      }
+    }
+  }
+}

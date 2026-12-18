@@ -1,0 +1,233 @@
+{
+  "dataset": {
+    "name": "CIFAR-10",
+    "train_samples": 50000,
+    "test_samples": 10000,
+    "class_names": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "image_shape": [
+      3,
+      32,
+      32
+    ]
+  },
+  "model": {
+    "type": "CIFAR10CNN",
+    "target_layer": "conv3",
+    "total_parameters": 620810,
+    "epochs_configured": 5,
+    "batch_size": 64,
+    "max_train_samples": null,
+    "device": "cpu",
+    "checkpoint_path": "C:\\Users\\Student\\Downloads\\Projects\\02_Explainable_AI\\Explainable-AI-Model-Explainability\\models\\cifar10_cnn.pt"
+  },
+  "training_history": {
+    "train_loss": [
+      1.496305799255371,
+      1.1950726736450195,
+      1.08338327167511,
+      1.01505348487854,
+      0.9582651349449157
+    ],
+    "train_accuracy": [
+      0.44928,
+      0.57226,
+      0.61414,
+      0.63922,
+      0.66186
+    ],
+    "test_accuracy": [
+      0.5468,
+      0.5661,
+      0.674,
+      0.7018,
+      0.7272
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.7272,
+    "precision_weighted": 0.7285794082867841,
+    "recall_weighted": 0.7272,
+    "f1_weighted": 0.7236096629667939,
+    "precision": 0.7285794082867841,
+    "recall": 0.7272,
+    "f1": 0.7236096629667939,
+    "confusion_matrix": [
+      [
+        794,
+        34,
+        63,
+        12,
+        10,
+        4,
+        3,
+        11,
+        44,
+        25
+      ],
+      [
+        20,
+        924,
+        0,
+        2,
+        0,
+        1,
+        7,
+        1,
+        13,
+        32
+      ],
+      [
+        79,
+        9,
+        560,
+        53,
+        83,
+        84,
+        98,
+        19,
+        8,
+        7
+      ],
+      [
+        30,
+        17,
+        59,
+        444,
+        54,
+        257,
+        86,
+        29,
+        15,
+        9
+      ],
+      [
+        32,
+        8,
+        49,
+        32,
+        666,
+        41,
+        98,
+        65,
+        8,
+        1
+      ],
+      [
+        14,
+        12,
+        35,
+        119,
+        50,
+        701,
+        23,
+        35,
+        6,
+        5
+      ],
+      [
+        6,
+        6,
+        39,
+        54,
+        21,
+        16,
+        847,
+        5,
+        6,
+        0
+      ],
+      [
+        30,
+        6,
+        34,
+        19,
+        51,
+        80,
+        10,
+        755,
+        3,
+        12
+      ],
+      [
+        83,
+        47,
+        5,
+        10,
+        2,
+        1,
+        4,
+        2,
+        835,
+        11
+      ],
+      [
+        35,
+        166,
+        4,
+        14,
+        4,
+        2,
+        3,
+        4,
+        22,
+        746
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n    airplane       0.71      0.79      0.75      1000\n  automobile       0.75      0.92      0.83      1000\n        bird       0.66      0.56      0.61      1000\n         cat       0.58      0.44      0.50      1000\n        deer       0.71      0.67      0.69      1000\n         dog       0.59      0.70      0.64      1000\n        frog       0.72      0.85      0.78      1000\n       horse       0.82      0.76      0.78      1000\n        ship       0.87      0.83      0.85      1000\n       truck       0.88      0.75      0.81      1000\n\n    accuracy                           0.73     10000\n   macro avg       0.73      0.73      0.72     10000\nweighted avg       0.73      0.73      0.72     10000\n"
+  },
+  "sample_gradcam": [
+    {
+      "test_index": 0,
+      "true_label": "cat",
+      "predicted_label": "cat",
+      "confidence": 0.6493192315101624,
+      "correct": true
+    },
+    {
+      "test_index": 1,
+      "true_label": "ship",
+      "predicted_label": "ship",
+      "confidence": 0.9807937145233154,
+      "correct": true
+    },
+    {
+      "test_index": 2,
+      "true_label": "ship",
+      "predicted_label": "ship",
+      "confidence": 0.7648022174835205,
+      "correct": true
+    },
+    {
+      "test_index": 3,
+      "true_label": "airplane",
+      "predicted_label": "ship",
+      "confidence": 0.5130217671394348,
+      "correct": false
+    }
+  ],
+  "correct_vs_incorrect": {
+    "correct": {
+      "test_index": 0,
+      "true_label": "cat",
+      "predicted_label": "cat",
+      "confidence": 0.6493192315101624
+    },
+    "incorrect": {
+      "test_index": 3,
+      "true_label": "airplane",
+      "predicted_label": "ship",
+      "confidence": 0.5130217671394348
+    }
+  }
+}

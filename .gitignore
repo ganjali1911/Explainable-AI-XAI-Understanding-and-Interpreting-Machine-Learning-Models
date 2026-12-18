@@ -1,0 +1,46 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Downloaded large raw datasets & temporary caches (keep .gitkeep & README)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+cifar-10-batches-py/
+cifar-10-python.tar.gz
+
+# Large trained binary checkpoints (keep README)
+models/*.pt
+models/*.pth
+models/*.pkl
+models/*.joblib
+!models/README.md
+
+# Temporary scratch files
+*.tmp
+*.log
